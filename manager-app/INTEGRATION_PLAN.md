@@ -5,7 +5,17 @@ Status: **scoping** (no integration code written yet). Phase 1 UI is complete on
 
 ---
 
-## 1. Architecture decision: RN talks to the Next.js app as its backend (BFF)
+## 1. Architecture decision: RN talks to a backend-for-frontend (BFF)
+
+> **2026-06-14 update — mobile-only pivot.** The web dashboard UI and the Next.js
+> app were deleted from the working tree (we're mobile-priority; no web frontend).
+> The BFF still has to exist (see reasons below) but will be **rebuilt as a small
+> headless API**. The prior Next.js backend is preserved in git and is what to port
+> from: `git show main:src/lib/api-client.ts`, `git show web-db-migration:src/lib/db.ts`,
+> `:src/lib/encrypt.ts`, `:db/schema.sql`; plus `Public Gateway WebApi.json` (repo
+> root) for the QuikStor API spec. Where to host it (Expo Router API routes, a
+> standalone serverless service, or a fresh minimal Next.js API) is TBD — the only
+> hard requirement is a Node server that can issue the GET-with-body revenue call.
 
 The React Native app should **not** call the QuikStor API directly. Reasons:
 

@@ -1,16 +1,16 @@
 ---
 name: project-web-dashboard
-description: Existing Next.js PWA dashboard — architecture, auth migration status, and QuikStor API notes
+description: RETIRED Next.js PWA dashboard — deleted in the 2026-06-14 mobile-only pivot; code preserved in git, key reference for rebuilding the backend
 metadata:
   type: project
 ---
 
-The existing app in this repo is a **Next.js 15 PWA** dashboard for QuikStor customers. It is separate from the new React Native manager app.
+**RETIRED (2026-06-14 mobile-only pivot).** The Next.js web dashboard was **deleted** from the working tree — the product is now mobile-only (see [[project-manager-app]]). There is no web frontend. The code is **preserved in git**, not lost, and is the reference for rebuilding the headless backend the mobile app needs:
+- `git show main:src/lib/api-client.ts` — QuikStor API wrapper (all endpoints + the GET-with-body trick)
+- `git show web-db-migration:src/lib/db.ts` / `:src/lib/encrypt.ts` / `:db/schema.sql` — Postgres credential storage + AES-256-GCM + schema
+- Branches: `main` (original app) and `web-db-migration` (DB-backed auth WIP). `Public Gateway WebApi.json` (repo root) = QuikStor API spec.
 
-**Current state (2026-06-07):** Mid-migration from localStorage credential storage to DB-backed multi-user model with Google OAuth.
-- Old: credentials encrypted in localStorage, tokens in HttpOnly cookies
-- New (uncommitted WIP): Google OAuth (NextAuth.js 5), PostgreSQL (AES-256-GCM encrypted credentials), `/api/companies` CRUD, `/api/auto-connect` auto-load on login
-- Setup wizard still uses localStorage — needs migration to `/api/companies`
+The web app was a **Next.js 15 PWA**, mid-migration (2026-06-07) from localStorage credentials to a DB-backed multi-user model with Google OAuth (NextAuth 5, Postgres, `/api/companies`, `/api/auto-connect`). The setup-wizard migration was never finished. The mobile app instead uses email/password → a future `/api/mobile/login` (the Google OAuth web login is not carried forward).
 
 **QuikStor API quirks:**
 - Journal entries (revenue): GET with JSON body — must use `node:https`, not `fetch()` (WHATWG spec rejects GET bodies)
