@@ -32,10 +32,10 @@ the backend plan. Deferred items are in `manager-app/BACKLOG.md`.
 The app cannot call QuikStor directly (see API notes below), so a small backend-for-frontend
 is required. The previous Next.js implementation was removed from this branch but is
 **preserved in git** — port from it when rebuilding:
-- `git show main:src/lib/api-client.ts` — QuikStor API wrapper (all endpoints, incl. the GET-with-body trick)
+- `git show nextjs-archive:src/lib/api-client.ts` — QuikStor API wrapper (all endpoints, incl. the GET-with-body trick)
 - `git show web-db-migration:src/lib/db.ts` / `:src/lib/encrypt.ts` — Postgres credential storage + AES-256-GCM
 - `git show web-db-migration:db/schema.sql` — DB schema
-- Branches `main` and `web-db-migration` hold the full prior backend + the DB-backed auth WIP.
+- Tag `nextjs-archive` (immutable) holds the full prior backend; branch `web-db-migration` holds the DB-backed auth WIP. Use these, not `main`, since `main` may later receive the deletion.
 - `Public Gateway WebApi.json` (repo root) — the QuikStor API spec.
 
 ## QuikStor API notes (carry these into the new backend)
